@@ -1,0 +1,37 @@
+name: Build Windows Admin App
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'admin-app/**'
+      - '.github/workflows/build-admin-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: admin-app/package.json
+      - name: Install dependencies
+        working-directory: admin-app
+        run: npm install
+      - name: Create Windows icon
+        working-directory: admin-app
+        run: |
+          npm install --no-save sharp png-to-ico
+          node -e "const sharp=require('sharp');const toIco=require('png-to-ico');sharp('icon.svg').resize(256,256).png().toBuffer().then(b=>toIco(b)).then(b=>require('fs').mkdirSync('build',{recursive:true})||require('fs').writeFileSync('build/icon.ico',b))"
+      - name: Build installer
+        working-directory: admin-app
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arrans-3D-Prints-Admin-Windows-Installer
+          path: admin-app/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
