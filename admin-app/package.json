@@ -1,0 +1,28 @@
+{
+  "name": "arrans-3d-prints-admin",
+  "version": "1.0.0",
+  "description": "Arran's 3D Prints Windows admin app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "uk.arrans3dprints.admin",
+    "productName": "Arran's 3D Prints Admin",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "admin.html", "icon.svg"],
+    "win": { "target": ["nsis"], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Arran's 3D Prints Admin"
+    }
+  }
+}
