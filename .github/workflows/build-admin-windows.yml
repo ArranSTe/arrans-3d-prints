@@ -23,7 +23,7 @@ jobs:
         working-directory: admin-app
         run: |
           npm install --no-save sharp png-to-ico
-          node -e "const sharp=require('sharp');const toIco=require('png-to-ico');sharp('icon.svg').resize(256,256).png().toBuffer().then(b=>toIco(b)).then(b=>require('fs').mkdirSync('build',{recursive:true})||require('fs').writeFileSync('build/icon.ico',b))"
+          node -e "const sharp=require('sharp');const toIco=require('png-to-ico').default||require('png-to-ico');sharp('icon.svg').resize(256,256).png().toBuffer().then(b=>toIco(b)).then(b=>require('fs').mkdirSync('build',{recursive:true})||require('fs').writeFileSync('build/icon.ico',b))"
       - name: Build installer
         working-directory: admin-app
         run: npm run dist
